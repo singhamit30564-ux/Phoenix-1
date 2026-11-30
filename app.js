@@ -42,7 +42,7 @@ function drawTree(tree, count, target = $('treeArea')) {
   const svg = document.createElementNS(ns, 'svg');
   const width = 700, height = Math.max(300, count * 34 + 50), left = 35, right = 440;
   svg.setAttribute('viewBox', `0 0 ${width} ${height}`); svg.setAttribute('role', 'img');
-  svg.setAttribute('aria-label', tree.unrooted ? 'Unrooted neighbor-joining tree; display root is arbitrary' : 'Phylogenetic tree');
+  svg.setAttribute('aria-label', tree.unrooted ? 'Unrooted phylogenetic tree; display root is arbitrary' : 'Phylogenetic tree');
   svg.style.minHeight = height + 'px';
   const positions = new Map(); let leaf = 0;
   const metric = tree.height !== undefined || tree.children?.some(n => n.length !== undefined);

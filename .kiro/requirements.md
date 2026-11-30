@@ -9,7 +9,7 @@
 6. Provide examples, typed options, clear validation, draft retention, stale-result invalidation and downloads.
 7. In direct-file fallback, reject expensive combinatorial/larger jobs before synchronous execution.
 8. Keep sequence data local; escape generated SVG/text; no telemetry or remote analysis API.
-9. Maintain >100 substantive tests; current local evidence is 490 passing tests across two suites.
+9. Maintain >100 substantive tests; current local evidence is 523 passing tests across two suites.
 10. Document scientific assumptions and methods, not marketing promises.
 
 ## Still required for full parity

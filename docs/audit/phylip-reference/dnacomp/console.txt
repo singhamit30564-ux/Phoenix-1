@@ -1,0 +1,35 @@
+[2J[H
+[2J[H
+DNA compatibility algorithm, version 3.697
+
+Settings for this run:
+  U                 Search for best tree?  Yes
+  J   Randomize input order of sequences?  No. Use input order
+  O                        Outgroup root?  No, use as outgroup species  1
+  W                       Sites weighted?  No
+  M           Analyze multiple data sets?  No
+  I          Input sequences interleaved?  Yes
+  0   Terminal type (IBM PC, ANSI, none)?  ANSI
+  1    Print out the data at start of run  No
+  2  Print indications of progress of run  Yes
+  3                        Print out tree  Yes
+  4  Print steps & compatibility at sites  No
+  5  Print sequences at all nodes of tree  No
+  6       Write out trees onto tree file?  Yes
+
+Are these settings correct? (type Y or the letter for one to change)
+Adding species:
+   1. a         
+   2. b         
+   3. c         
+   4. d         
+
+Doing global rearrangements
+  !-------!
+   .......
+
+
+Output written to file "outfile"
+
+Trees also written onto file "outtree"
+

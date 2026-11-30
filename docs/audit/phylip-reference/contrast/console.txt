@@ -1,0 +1,18 @@
+[2J[H[2J[H
+Continuous character comparative analysis, version 3.697
+
+Settings for this run:
+  W        Within-population variation in data?  No, species values are means
+  R     Print out correlations and regressions?  Yes
+  C                        Print out contrasts?  No
+  M                     Analyze multiple trees?  No
+  0         Terminal type (IBM PC, ANSI, none)?  ANSI
+  1          Print out the data at start of run  No
+  2        Print indications of progress of run  Yes
+
+  Y to accept these or type the letter for one to change
+
+Output written to file "outfile"
+
+Done.
+

@@ -144,10 +144,17 @@
     validateMatrix(names, matrix);
     return {names, matrix};
   }
+  function formatNumber(value, places) {
+    if(!Number.isFinite(value))fail('Cannot export a nonfinite number; rescale the input.');
+    const fixed=value.toFixed(places);
+    // Keep familiar exact short decimals, but never round a nonzero edge or
+    // distance away or change an optimized likelihood on reimport.
+    return Number(fixed)===value ? fixed : String(value);
+  }
   function formatMatrix(names, matrix) {
     validateMatrix(names, matrix);
     if (names.some(n => /\s/.test(n))) fail('Matrix export requires whitespace-free names; rename FASTA headers first.');
-    return names.length + '\n' + names.map((name, i) => name + '  ' + matrix[i].map(v => v.toFixed(9)).join(' ')).join('\n') + '\n';
+    return names.length + '\n' + names.map((name, i) => name + '  ' + matrix[i].map(v => formatNumber(v,9)).join(' ')).join('\n') + '\n';
   }
   function upgma(names, matrix) {
     validateMatrix(names, matrix);
@@ -201,7 +208,7 @@
     function visit(node, parent) {
       const label = node.children ? '(' + node.children.map(c => visit(c, node)).join(',') + ')' + (node.support !== undefined ? node.support : node.label ? "'" + node.label.replace(/'/g, "''") + "'" : '') : "'" + node.name.replace(/'/g, "''") + "'";
       const length = node.length !== undefined ? node.length : parent && node.height !== undefined ? parent.height - node.height : undefined;
-      return label + (length === undefined ? '' : ':' + (Object.is(length, -0) ? 0 : length).toFixed(6));
+      return label + (length === undefined ? '' : ':' + formatNumber(Object.is(length, -0) ? 0 : length,6));
     }
     return visit(tree, null) + ';';
   }

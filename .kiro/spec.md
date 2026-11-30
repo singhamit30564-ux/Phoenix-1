@@ -9,10 +9,10 @@ All 35 PHYLIP-named entries have executable, documented JavaScript workflows and
 Read docs/METHODS.md for exact objective functions, ancestral-state conventions, limits and omitted legacy functionality. Do not equate all entries being runnable with full PHYLIP compatibility.
 
 ## Acceptance evidence
-- 446 numerical/parser/task/worker-protocol/jsdom tests pass locally.
-- 44 real Chromium checks pass, including every example in a real Web Worker, cancellation, downloads, SVG rendering and 320–1440px overflow checks.
-- CI config runs both suites on Ubuntu/Node 22; no remote run yet.
-- No PHYLIP-reference numerical comparison or Firefox/Safari validation yet.
+- 476 numerical/parser/task/worker-protocol/jsdom tests pass locally.
+- 47 real Chromium checks pass, including every example in a real Web Worker, cancellation, downloads, SVG rendering and 320–1440px overflow checks.
+- CI runs both suites on Ubuntu/Node 22; baseline check passed (see docs/audit/COMMANDS.md).
+- 18 independent scientific cases pass, including five original-PHYLIP comparisons; conventions and limits are recorded in docs/audit/. Firefox/WebKit remain untested.
 
 ## Quality bar
 No placeholder results or silently substituted algorithms. Display exact models/search limits before Run. Keep all data in browser memory. Preserve signed NJ limbs, rooting caveats, reproducible seeds and correct axis units. Require inclusion of all-absent positions for unascertained restriction likelihood. Never call resampled datasets or clade frequency inferred confidence. Keep README factual and maintain tests alongside methods.

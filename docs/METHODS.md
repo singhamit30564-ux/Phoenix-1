@@ -68,3 +68,9 @@ Numeric table format: `taxa columns` header, followed by whitespace-free name an
 ## Verification boundary
 
 Local automated evidence: 446 Node/DOM cases and 44 real Chromium checks. All 35 default examples run through real Web Workers. Analytical fixtures, model-transition properties and algorithm invariants are tested. Original PHYLIP output comparisons, Firefox/Safari, large biological reference datasets and numerical convergence studies remain outstanding. Scientific assumptions, model adequacy and input rooting remain the user's responsibility.
+
+## Audit precision and reference conventions
+
+See [independent validation](audit/VALIDATION.md) and the [program compatibility matrix](audit/COMPATIBILITY.md). DNACOMP's report explicitly maximizes compatible columns; `parsimonyChanges` is a separate diagnostic (legacy `score` remains that change count). Standard-code protein parsimony keeps disconnected serine codon families distinct while observed S permits either. Unrooted NNI suppresses the degree-two display root; root-sensitive Dollo/irreversible NNI retains the root. Moved topologies do not inherit branch lengths or support as if these were refitted.
+
+Equal-rate likelihood uses `expm1` for tiny transition probabilities and rescales after each child. This reduces cancellation/underflow but does not provide arbitrary precision. Newick/matrix exports preserve numeric roundtrip precision rather than rounding small nonzero edges to zero. Brownian branch units above 1e100 are rejected; unsafe nonfinite reports fail rather than silently becoming JSON null. PHYLIP CONTML omits a Gaussian normalization constant that Phoenix includes: only compare after explicitly accounting for `(n−1)p ln(2π)/2`, not by relabeling raw scores.

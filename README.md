@@ -61,14 +61,18 @@ Node.js 22+ is for development only:
 
 ```sh
 npm ci
-npm test                 # 446 numerical, parser, task, worker-protocol and DOM tests
-npm run test:browser     # 44 real Chromium checks, including every workflow in a Web Worker
+npm test                 # 476 numerical, parser, task, worker-protocol and DOM tests
+npm run test:browser     # 47 real Chromium checks, including every workflow in a Web Worker
 npm run test:coverage
 ```
 
-The bundled test browser targets Linux; browser dependencies stay in `node_modules`, never in runtime assets. GitHub Actions is configured to run both suites on Ubuntu. The workflow has not yet run remotely.
+The bundled test browser targets Linux; browser dependencies stay in `node_modules`, never in runtime assets. GitHub Actions is configured to run both suites on Ubuntu. The baseline PR check passed remotely; see [audit execution evidence](docs/audit/COMMANDS.md) for the exact head and local remediation results.
 
-**490 tests pass locally.** Tests include analytical likelihood/distance fixtures, additive-tree reconstruction, topology counts, parsimony/contrast formulas, restriction-transition semigroup checks, resampling invariants, format failures, cancellation, downloads and mobile overflow checks. Browser tests use real Chromium/workers; DOM tests use jsdom. Firefox/Safari and numerical parity against original PHYLIP remain unverified. Test count alone is not proof of scientific equivalence.
+**523 tests pass locally.** Tests include analytical likelihood/distance fixtures, additive-tree reconstruction, topology counts, parsimony/contrast formulas, restriction-transition semigroup checks, resampling invariants, format failures, cancellation, downloads and mobile overflow checks. Browser tests use real Chromium/workers; DOM tests use jsdom. Firefox/WebKit remain untested here. Eighteen independent scientific cases, including five original-PHYLIP comparisons with explicitly scoped conventions, are recorded in the [validation ledger](docs/audit/VALIDATION.md); this is not full program parity. Test count alone is not proof of scientific equivalence.
+
+## Scientific audit
+
+[Audit and confirmed fixes](docs/audit/PR4-AUDIT.md) · [independent reference evidence](docs/audit/VALIDATION.md) · [35-program compatibility matrix](docs/audit/COMPATIBILITY.md). Rebuild the machine-readable ledger with `node validation/run.cjs`. DNACOMP reports compatible sites as its maximized objective; parsimony changes are diagnostic only. Search/optimizer and model limits remain explicit.
 
 ## Source map
 

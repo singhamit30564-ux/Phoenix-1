@@ -77,3 +77,22 @@ for(const width of [320,375,768,1440])test(`Chromium ${width}px: no horizontal p
  await page.locator('#run').click();await page.locator('#treeArea svg').waitFor();
  assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth),true);
 },{width,height:900}));
+test('Chromium DNACOMP displayed objective agrees with JSON download',async()=>pageTest(async page=>{
+ await select(page,'dnacomp');await page.locator('#labInput').fill('>a\nAAA\n>b\nAAC\n>c\nCCA\n>d\nCCC');await page.locator('#labRun').click();
+ await page.locator('#labOutputs details').first().waitFor();assert.match(await page.locator('#labStatus').textContent(),/2\/3 compatible sites \(maximize\)/);
+ const details=page.locator('#labOutputs details').filter({has:page.locator('summary',{hasText:'report.json'})});
+ const pending=page.waitForEvent('download');await details.locator('button').click();
+ const j=JSON.parse(fs.readFileSync(await (await pending).path(),'utf8'));assert.equal(j.objective.value,2);assert.equal(j.parsimonyChanges,4);
+}));
+test('Chromium worker numeric error recovers on next analysis',async()=>pageTest(async page=>{
+ await select(page,'contrast');await page.locator('#labInput').fill('invalid');await page.locator('#labRun').click();
+ await page.locator('#labError').filter({hasText:/./}).waitFor();await page.locator('#labExample').click();await page.locator('#labRun').click();
+ await page.locator('#labOutputs details').first().waitFor();assert.equal(await page.locator('#labError').textContent(),'');
+}));
+test('Chromium SVG is well-formed XML with escaped hostile labels',async()=>pageTest(async page=>{
+ await select(page,'drawtree');await page.locator('#labInput').fill("('<script>&x',b);");await page.locator('#labRun').click();await page.locator('.plot-preview').waitFor();
+ const result=await page.locator('#labOutputs pre').first().evaluate(pre=>{
+   const doc=new DOMParser().parseFromString(pre.textContent,'image/svg+xml');
+   return {errors:doc.querySelectorAll('parsererror').length,scripts:doc.querySelectorAll('script').length,text:doc.documentElement.textContent};
+ });assert.equal(result.errors,0);assert.equal(result.scripts,0);assert.match(result.text,/<script>&x/);
+}));

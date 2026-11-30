@@ -1,0 +1,22 @@
+
+DNA compatibility algorithm, version 3.697
+
+
+One most parsimonious tree found:
+
+
+
+
+        +--d         
+     +--3  
+  +--2  +--c         
+  !  !  
+  1  +-----b         
+  !  
+  +--------a         
+
+  remember: this is an unrooted tree!
+
+
+total number of compatible sites is        2.0
+

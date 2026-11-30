@@ -1,0 +1,26 @@
+
+DNA parsimony algorithm, version 3.697
+
+
+One most parsimonious tree found:
+
+
+                                +d         
+  +-----------------------------2  
+  |                             +c         
+  |  
+  1-b         
+  |  
+  +a         
+
+
+requires a total of      1.000
+
+  between      and       length
+  -------      ---       ------
+     1           2       1.000000
+     2      d            0.000000
+     2      c            0.000000
+     1      b            0.000000
+     1      a            0.000000
+

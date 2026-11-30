@@ -1,0 +1,75 @@
+[2J[H
+[2J[H
+Continuous character Maximum Likelihood method version 3.697
+
+Settings for this run:
+  U                       Search for best tree?  Yes
+  C  Gene frequencies or continuous characters?  Gene frequencies
+  A   Input file has all alleles at each locus?  No, one allele missing at each
+  O                              Outgroup root?  No, use as outgroup species 1
+  G                      Global rearrangements?  No
+  J           Randomize input order of species?  No. Use input order
+  M                 Analyze multiple data sets?  No
+  0         Terminal type (IBM PC, ANSI, none)?  ANSI
+  1          Print out the data at start of run  No
+  2        Print indications of progress of run  Yes
+  3                              Print out tree  Yes
+  4             Write out trees onto tree file?  Yes
+
+  Y to accept these or type the letter for one to change
+[2J[H
+Continuous character Maximum Likelihood method version 3.697
+
+Settings for this run:
+  U                       Search for best tree?  Yes
+  C  Gene frequencies or continuous characters?  Continuous characters
+  O                              Outgroup root?  No, use as outgroup species 1
+  G                      Global rearrangements?  No
+  J           Randomize input order of species?  No. Use input order
+  M                 Analyze multiple data sets?  No
+  0         Terminal type (IBM PC, ANSI, none)?  ANSI
+  1          Print out the data at start of run  No
+  2        Print indications of progress of run  Yes
+  3                              Print out tree  Yes
+  4             Write out trees onto tree file?  Yes
+
+  Y to accept these or type the letter for one to change
+[2J[H
+Continuous character Maximum Likelihood method version 3.697
+
+Settings for this run:
+  U                       Search for best tree?  No, use user trees in input
+  L                Use lengths from user trees?  No
+  C  Gene frequencies or continuous characters?  Continuous characters
+  O                              Outgroup root?  No, use as outgroup species 1
+  M                 Analyze multiple data sets?  No
+  0         Terminal type (IBM PC, ANSI, none)?  ANSI
+  1          Print out the data at start of run  No
+  2        Print indications of progress of run  Yes
+  3                              Print out tree  Yes
+  4             Write out trees onto tree file?  Yes
+
+  Y to accept these or type the letter for one to change
+[2J[H
+Continuous character Maximum Likelihood method version 3.697
+
+Settings for this run:
+  U                       Search for best tree?  No, use user trees in input
+  L                Use lengths from user trees?  Yes
+  C  Gene frequencies or continuous characters?  Continuous characters
+  O                              Outgroup root?  No, use as outgroup species 1
+  M                 Analyze multiple data sets?  No
+  0         Terminal type (IBM PC, ANSI, none)?  ANSI
+  1          Print out the data at start of run  No
+  2        Print indications of progress of run  Yes
+  3                              Print out tree  Yes
+  4             Write out trees onto tree file?  Yes
+
+  Y to accept these or type the letter for one to change
+
+Output written to file "outfile"
+
+Tree also written onto file "outtree"
+
+Done.
+

@@ -172,7 +172,7 @@
   {
     "id": "seqboot",
     "category": "Utilities",
-    "description": "Bootstrap, jackknife and permutation datasets",
+    "description": "Bootstrap and jackknife alignment datasets",
     "implemented": true
   },
   {

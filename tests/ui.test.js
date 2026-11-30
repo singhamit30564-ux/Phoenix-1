@@ -55,3 +55,12 @@ for(const id of Object.keys(extras))ui(`UI ${id} example runs with scoped defaul
 ui('direct-file mode rejects expensive exact topology searches before blocking',({el,selectProgram})=>{selectProgram('dnapenny');el('labInput').value=Array.from({length:7},(_,i)=>`>t${i}\nACGT`).join('\n');el('labRun').click();a.match(el('labError').textContent,/hosted/);a.equal(el('labOutputs').children.length,0);});
 ui('direct-file mode bounds exponential clique problems',({el,selectProgram})=>{selectProgram('clique');el('labInput').value='>a\n'+'0'.repeat(20)+'\n>b\n'+'1'.repeat(20);el('labRun').click();a.match(el('labError').textContent,/hosted/);});
 ui('tree editing form exposes and retains a named outgroup',({el,selectProgram})=>{selectProgram('retree');el('option-action').value='outgroup';el('option-outgroup').value='C';el('labRun').click();a.equal(el('labError').textContent,'');a.ok(el('labOutputs').querySelector('svg'));selectProgram('neighbor');selectProgram('retree');a.equal(el('option-outgroup').value,'C');});
+test('hosted worker startup error permits retry',()=>{const p=page({hosted:true});try{
+ p.el('labRun').click();p.workers[0].onerror();a.equal(p.workers[0].terminated,true);a.match(p.el('labError').textContent,/could not start/);
+ p.el('labRun').click();p.workers[1].onmessage({data:{ok:true,result:P.runTask(p.workers[1].task)}});a.ok(p.el('labOutputs').querySelector('details'));
+}finally{p.dom.window.close();}});
+test('hosted 60-second budget terminates worker and permits retry',()=>{const p=page({hosted:true});try{
+ let timeout;p.w.setTimeout=(fn,ms)=>{a.equal(ms,60000);timeout=fn;return 123;};p.w.clearTimeout=()=>{};
+ p.el('labRun').click();timeout();a.equal(p.workers[0].terminated,true);a.match(p.el('labStatus').textContent,/60 seconds/);a.equal(p.el('labOutputs').children.length,0);
+ p.el('labRun').click();a.equal(p.workers.length,2);a.equal(p.el('labCancel').hidden,false);
+}finally{p.dom.window.close();}});

@@ -68,7 +68,7 @@
     if (rooted) yield* rootedTopologies(names);
     else for (const rest of rootedTopologies(names.slice(1))) yield {children: [{name: names[0]}, rest]};
   }
-  function nniNeighbors(tree) {
+  function rootedNniNeighbors(tree) {
     const results = [];
     for (const path of nodePaths(tree)) {
       const node = at(tree, path);
@@ -85,17 +85,58 @@
     }
     return results;
   }
+  function nniNeighbors(tree, {rooted = false} = {}) {
+    // Root-sensitive Dollo/irreversible models retain the biological root.
+    // For reversible scoring, suppress the degree-two display root first:
+    // otherwise quartet swaps merely reroot the same unrooted split.
+    const topologyOnly = node => node.children ? {children:node.children.map(topologyOnly)} : {name:node.name};
+    const clean = topologyOnly(tree);
+    if (rooted) return rootedNniNeighbors(clean);
+    const graph = new Map();
+    function connect(a,b) { graph.get(a).add(b); graph.get(b).add(a); }
+    function visit(node) {
+      graph.set(node,new Set());
+      for (const child of node.children || []) { visit(child); connect(node,child); }
+    }
+    visit(clean);
+    if (graph.get(clean).size === 2) {
+      const [a,b] = [...graph.get(clean)];
+      graph.get(a).delete(clean); graph.get(b).delete(clean); graph.delete(clean); connect(a,b);
+    }
+    const leaf = [...graph.keys()].find(n => !n.children);
+    function orient(node,from,adjacency) {
+      const children = [...adjacency.get(node)].filter(n => n !== from).map(n => orient(n,node,adjacency));
+      return children.length ? {children} : {name:node.name};
+    }
+    const output = [], seen = new Set(), nodes = [...graph.keys()];
+    const original = JSON.stringify([...P.clades(clean,true)].sort());
+    for (const a of nodes) for (const b of graph.get(a)) {
+      if (nodes.indexOf(a) >= nodes.indexOf(b) || graph.get(a).size !== 3 || graph.get(b).size !== 3) continue;
+      const x = [...graph.get(a)].find(n => n !== b);
+      for (const y of [...graph.get(b)].filter(n => n !== a)) {
+        const next = new Map([...graph].map(([node,neighbors]) => [node,new Set(neighbors)]));
+        next.get(a).delete(x); next.get(x).delete(a); next.get(b).delete(y); next.get(y).delete(b);
+        next.get(a).add(y); next.get(y).add(a); next.get(b).add(x); next.get(x).add(b);
+        const neighbor = [...next.get(leaf)][0];
+        const candidate = {children:[{name:leaf.name},orient(neighbor,leaf,next)],unrooted:true};
+        const key = JSON.stringify([...P.clades(candidate,true)].sort());
+        if (key !== original && !seen.has(key)) { seen.add(key); output.push(candidate); }
+      }
+    }
+    return output;
+  }
   function requireTaxa(tree, records) {
     const left = P.leafNames(tree).sort(), right = records.map(r => r.name).sort();
     if (JSON.stringify(left) !== JSON.stringify(right)) fail('Tree and data must contain exactly the same unique taxa.');
   }
   const aminoAcids='ACDEFGHIKLMNPQRSTVWY';
+  const geneticStates=[...aminoAcids].flatMap(aa=>aa==='S'?['S_TC','S_AG']:[aa]);
   function proteinCosts() {
     const bases='TCAG', code='FFLLSSSSYY**CC*WLLLLPPPPHHQQRRRRIIIMTTTTNNKKSSRRVVVVAAAADDEEGGGG',codons=[];
-    let index=0;for(const a of bases)for(const b of bases)for(const c of bases){const aa=code[index++];if(aa!=='*')codons.push({dna:a+b+c,aa});}
-    const matrix=[...aminoAcids].map((a,i)=>[...aminoAcids].map((b,j)=>i===j?0:Infinity));
-    for(const a of codons)for(const b of codons)if([...a.dna].filter((c,i)=>c!==b.dna[i]).length===1)matrix[aminoAcids.indexOf(a.aa)][aminoAcids.indexOf(b.aa)]=a.aa===b.aa?0:1;
-    for(let k=0;k<20;k++)for(let i=0;i<20;i++)for(let j=0;j<20;j++)matrix[i][j]=Math.min(matrix[i][j],matrix[i][k]+matrix[k][j]);
+    let index=0;for(const a of bases)for(const b of bases)for(const c of bases){const aa=code[index++];if(aa!=='*')codons.push({dna:a+b+c,aa:aa==='S'?(a==='T'?'S_TC':'S_AG'):aa});}
+    const matrix=geneticStates.map((a,i)=>geneticStates.map((b,j)=>i===j?0:Infinity));
+    for(const a of codons)for(const b of codons)if([...a.dna].filter((c,i)=>c!==b.dna[i]).length===1)matrix[geneticStates.indexOf(a.aa)][geneticStates.indexOf(b.aa)]=a.aa===b.aa?0:1;
+    for(let k=0;k<geneticStates.length;k++)for(let i=0;i<geneticStates.length;i++)for(let j=0;j<geneticStates.length;j++)matrix[i][j]=Math.min(matrix[i][j],matrix[i][k]+matrix[k][j]);
     return matrix;
   }
   const geneticCosts=proteinCosts();
@@ -110,7 +151,7 @@
     let total = 0; const siteScores = [];
     for (let site = 0; site < records[0].sequence.length; site++) {
       const observed = [...new Set(records.map(r => r.sequence[site]).filter(c => source.includes(c)))];
-      const states = model === 'genetic' ? [...aminoAcids] : model === 'ordered' ? source.slice(0, Math.max(0,...observed.map(Number))+1).split('') : model === 'dollo' || model === 'irreversible' ? ['0','1'] : observed;
+      const states = model === 'genetic' ? geneticStates : model === 'ordered' ? source.slice(0, Math.max(0,...observed.map(Number))+1).split('') : model === 'dollo' || model === 'irreversible' ? ['0','1'] : observed;
       if (states.length <= 1 && model !== 'dollo' && model !== 'irreversible') { siteScores.push(0); continue; }
       if (model === 'dollo') {
         // DP indexed by state and total 0->1 gains (0 or 1). Virtual ancestor is 0.
@@ -138,9 +179,9 @@
         siteScores.push(score); total += score; continue;
       }
       function visit(node) {
-        if (!node.children) { const char = lookup.get(node.name)[site]; return states.map(s => !source.includes(char) || s === char ? 0 : Infinity); }
+        if (!node.children) { const char = lookup.get(node.name)[site]; return states.map(s => !source.includes(char) || s === char || (model === 'genetic' && char === 'S' && s.startsWith('S_')) ? 0 : Infinity); }
         const childCosts = node.children.map(visit);
-        return states.map(s => childCosts.reduce((sum,costs) => sum + Math.min(...states.map((t,j) => costs[j] + (model === 'irreversible' && s === '1' && t === '0' ? Infinity : model === 'genetic' ? geneticCosts[aminoAcids.indexOf(s)][aminoAcids.indexOf(t)] : model === 'ordered' ? Math.abs(+s - +t) : s === t ? 0 : 1))),0));
+        return states.map(s => childCosts.reduce((sum,costs) => sum + Math.min(...states.map((t,j) => costs[j] + (model === 'irreversible' && s === '1' && t === '0' ? Infinity : model === 'genetic' ? geneticCosts[geneticStates.indexOf(s)][geneticStates.indexOf(t)] : model === 'ordered' ? Math.abs(+s - +t) : s === t ? 0 : 1))),0));
       }
       const root = visit(tree);
       const score = model === 'irreversible' ? Math.min(root[0],root[1]+1) : Math.min(...root);
@@ -168,9 +209,15 @@
         best=chosen;
       }
       bestResult=evaluate(best);tied=1;
-      for(let round=0;round<10;round++) {const before=bestResult.value;for(const t of nniNeighbors(best)){const r=evaluate(t);evaluated++;if(r.value<bestResult.value){best=t;bestResult=r;}}if(bestResult.value===before)break;}
+      for(let round=0;round<10;round++) {const before=bestResult.value;for(const t of nniNeighbors(best,{rooted})){const r=evaluate(t);evaluated++;if(r.value<bestResult.value){best=t;bestResult=r;}}if(bestResult.value===before)break;}
     }
-    return {tree:best, score:bestResult.score, siteScores:bestResult.siteScores, compatible:bestResult.siteScores.filter((s,i)=>s===minima[i]).length, evaluated, tied, exact};
+    const compatible = model === 'unordered' ? bestResult.siteScores.filter((s,i)=>s===minima[i]).length : null;
+    const totalSites = records[0].sequence.length;
+    const objectiveMetric = objective === 'compatible' ? 'compatibleSites' : 'parsimonyChanges';
+    return {tree:best, score:bestResult.score, parsimonyChanges:bestResult.score,
+      siteScores:bestResult.siteScores, compatible, totalSites,
+      objective:{metric:objectiveMetric, direction:objective === 'compatible' ? 'maximize' : 'minimize',
+        value:objective === 'compatible' ? compatible : bestResult.score}, evaluated, tied, exact};
   }
   function geneDistances(table, model = 'nei') {
     if (!['nei','chord','reynolds'].includes(model)) fail('Unknown gene-frequency model.');
@@ -243,8 +290,15 @@
       function visit(node) {
         if(!node.children){const char=lookup.get(node.name)[site];return {v:[...states].map(s=>!states.includes(char)||s===char?1:0),scale:0};}
         const vector=Array(k).fill(1);let scale=0;
-        for(const child of node.children){const result=visit(child),e=Math.exp(-k*child.length/(k-1)),different=(1-e)/k,same=different+e,sum=result.v.reduce((a,b)=>a+b,0);for(let s=0;s<k;s++)vector[s]*=different*sum+(same-different)*result.v[s];scale+=result.scale;}
-        const max=Math.max(...vector);if(max===0)return {v:vector,scale:-Infinity};return {v:vector.map(x=>x/max),scale:scale+Math.log(max)};
+        for(const child of node.children){
+          const result=visit(child),different=-Math.expm1(-k*child.length/(k-1))/k;
+          const e=Math.exp(-k*child.length/(k-1)),sum=result.v.reduce((a,b)=>a+b,0);
+          for(let s=0;s<k;s++)vector[s]*=different*sum+e*result.v[s];
+          const max=Math.max(...vector);if(max===0)return {v:vector,scale:-Infinity};
+          for(let s=0;s<k;s++)vector[s]/=max;
+          scale+=result.scale+Math.log(max);
+        }
+        return {v:vector,scale};
       }
       const root=visit(tree);total+=count*(Math.log(root.v.reduce((a,b)=>a+b,0)/k)+root.scale);
     }
@@ -320,16 +374,17 @@
     const lookup=new Map(table.names.map((name,i)=>[name,table.values[i]]));
     let logL=0;
     function visit(node,root=false) {
-      if(!root&&(!Number.isFinite(node.length)||node.length<=0))fail('Brownian likelihood requires positive non-root branch lengths.');
+      if(!root&&(!Number.isFinite(node.length)||node.length<=0||node.length>1e100))fail('Brownian likelihood requires positive non-root branch lengths ≤1e100; rescale extreme units.');
       if(!node.children)return {mean:lookup.get(node.name),variance:node.length};
       if(node.children.length!==2)fail('Brownian likelihood requires a bifurcating tree.');
       const [a,b]=node.children.map(n=>visit(n)),variance=a.variance+b.variance;
       for(let i=0;i<a.mean.length;i++)logL-=.5*(Math.log(2*Math.PI*variance)+(a.mean[i]-b.mean[i])**2/variance);
-      return {mean:a.mean.map((x,i)=>(b.variance*x+a.variance*b.mean[i])/variance),variance:(root?0:node.length)+a.variance*b.variance/variance};
+      return {mean:a.mean.map((x,i)=>b.variance/variance*x+a.variance/variance*b.mean[i]),variance:(root?0:node.length)+a.variance/variance*b.variance};
     }
     const result=visit(tree,true);
     // Integrate the ancestral mean under flat Lebesgue measure. This contrast
     // likelihood is invariant to root placement, unlike profiling a root density.
+    if(!Number.isFinite(logL)||result.mean.some(x=>!Number.isFinite(x)))fail('Brownian calculation exceeded the numeric range; rescale trait values or branch units.');
     return {logLikelihood:logL,ancestralMean:result.mean};
   }
   function continuousSearch(table) {
@@ -362,10 +417,10 @@
   }
   function binomial(n,k) {let value=1;for(let i=1;i<=k;i++)value=value*(n-i+1)/i;return value;}
   function restrictionTransition(length,time) {
-    const e=Math.exp(-4*time/3),same=.25+.75*e,different=.25-.25*e;
-    const distribution=(n,p)=>Array.from({length:n+1},(_,k)=>binomial(n,k)*p**k*(1-p)**(n-k));
+    const change=-Math.expm1(-4*time/3),different=.25*change,away=.75*change;
+    const distribution=(n,p,q)=>Array.from({length:n+1},(_,k)=>binomial(n,k)*p**k*q**(n-k));
     return Array.from({length:length+1},(_,mismatches)=>{
-      const a=distribution(mismatches,1-different),b=distribution(length-mismatches,1-same),row=Array(length+1).fill(0);
+      const a=distribution(mismatches,1-different,different),b=distribution(length-mismatches,away,1-away),row=Array(length+1).fill(0);
       for(let i=0;i<a.length;i++)for(let j=0;j<b.length;j++)row[i+j]+=a[i]*b[j];return row;
     });
   }
@@ -380,8 +435,14 @@
       function visit(node) {
         if(!node.children){const c=lookup.get(node.name)[site];return {v:stationary.map((_,k)=>c==='?'||c==='-'||(c==='1'?k===0:k!==0)?1:0),scale:0};}
         const v=stationary.map(()=>1);let scale=0;
-        for(const child of node.children){const result=visit(child),matrix=transitions.get(child);for(let i=0;i<v.length;i++)v[i]*=matrix[i].reduce((s,p,j)=>s+p*result.v[j],0);scale+=result.scale;}
-        const max=Math.max(...v);if(max===0)return {v,scale:-Infinity};return {v:v.map(x=>x/max),scale:scale+Math.log(max)};
+        for(const child of node.children){
+          const result=visit(child),matrix=transitions.get(child);
+          for(let i=0;i<v.length;i++)v[i]*=matrix[i].reduce((s,p,j)=>s+p*result.v[j],0);
+          const max=Math.max(...v);if(max===0)return {v,scale:-Infinity};
+          for(let i=0;i<v.length;i++)v[i]/=max;
+          scale+=result.scale+Math.log(max);
+        }
+        return {v,scale};
       }
       const root=visit(tree);logL+=count*(Math.log(root.v.reduce((s,x,k)=>s+x*stationary[k],0))+root.scale);
     }
@@ -421,7 +482,13 @@
     const trees=P.parseNewick(bundle.tree);if(trees.length!==1)fail('Provide exactly one tree.');
     return {tree:trees[0],data:bundle.data};
   }
-  function resultTree(tree,summary,report={}) {return {tree,summary,files:{'tree.nwk':P.newick(tree)+'\n','report.json':JSON.stringify(report,null,2)+'\n'}};}
+  function jsonReport(report) {
+    return JSON.stringify(report,(_key,value)=>{
+      if(typeof value==='number'&&!Number.isFinite(value))fail('Numeric result is not finite; rescale input values or branch units. No report was exported.');
+      return value;
+    },2)+'\n';
+  }
+  function resultTree(tree,summary,report={}) {return {tree,summary,files:{'tree.nwk':P.newick(tree)+'\n','report.json':jsonReport(report)}};}
   const parsimonyPrograms=['dnapars','dnapenny','dnacomp','pars','mix','penny','dollop','dolpenny'];
   function runTask({program,input,options={}}) {
     textInput(input);
@@ -434,7 +501,10 @@
       if(dna&&model!=='unordered')fail('DNA parsimony uses unordered nucleotide changes.');
       const exact=['dnapenny','penny','dolpenny','dnacomp'].includes(program)||options.search!=='heuristic';
       const result=parsimonySearch(records,{alphabet,model,exact,objective:program==='dnacomp'?'compatible':'steps'});
-      return resultTree(result.tree,`${exact?'Exhaustive':'Stepwise + NNI heuristic'} ${model} ${program==='dnacomp'?'compatibility':'parsimony'} · ${result.score} changes · ${result.evaluated} candidates. One best tree shown; no inferred branch lengths. ${model==='dollo'||model==='irreversible'?'Rooted, ancestral state 0; gains and losses cost one.':''}`,{...result,tree:undefined});
+      const metric = program === 'dnacomp'
+        ? `${result.compatible}/${result.totalSites} compatible sites (maximize) · ${result.parsimonyChanges} parsimony changes (diagnostic only)`
+        : `${result.parsimonyChanges} parsimony changes (minimize)`;
+      return resultTree(result.tree,`${exact?'Exhaustive':'Stepwise + NNI heuristic'} ${model} ${program==='dnacomp'?'compatibility':'parsimony'} · ${metric} · ${result.evaluated} candidates. One best tree shown; no inferred branch lengths. ${model==='dollo'||model==='irreversible'?'Rooted, ancestral state 0; gains and losses cost one.':''}`,{...result,tree:undefined});
     }
     if(program==='protpars') {const records=P.parseAlignment(input,'protein');if(records.length>6||records[0].sequence.length>300)fail('Genetic-code protein parsimony supports at most 6 taxa and 300 sites.');const r=parsimonySearch(records,{alphabet:'protein',model:'genetic',exact:true});return resultTree(r.tree,`Genetic-code protein parsimony · ${r.score} nonsynonymous steps · ${r.evaluated} exhaustive topologies. Standard code; synonymous changes free; one-base amino-acid adjacency with shortest-path costs. No alternate genetic codes.`,{score:r.score,siteScores:r.siteScores,topologies:r.evaluated});}
     if(program==='restml') {const records=parseTraits(input,true),length=options.recognitionLength??6,r=restrictionSearch(records,length);return resultTree(r.tree,`Restriction recognition-site JC69 likelihood · log L ${r.logLikelihood.toFixed(6)}. ${length}-base motif, known site universe INCLUDING all-absent columns. No ascertainment correction, fragments or rate variation. Not suitable for observed-only restriction-site matrices.`,{logLikelihood:r.logLikelihood,topologies:r.evaluated,recognitionLength:length});}
@@ -448,7 +518,7 @@
     if(program==='restdist') {const r=restrictionDistances(parseTraits(input,true),options.recognitionLength??6);return {summary:'Shared restriction-site distance: −ln(2 shared / (present A + present B)) / recognition length. Simple no-regain approximation, not the full PHYLIP restriction model. Binary site presence only; no fragment mode.',files:{'distances.txt':P.formatMatrix(r.names,r.matrix)}};}
     if(program==='dnainvar') {const r=quartetInvariants(P.parseAlignment(input));return {summary:`JC69 pair-correlation quartet invariants · ${r.completeSites} complete columns. Reports cross-product residuals only, not Lake/Cavender tests, p-values or a selected tree. Sampling noise can make residuals nonzero.`,files:{'invariants.json':JSON.stringify(r,null,2)+'\n'}};}
     if(program==='gendist') {const table=parseTable(input,{frequencies:true}),model=options.model||'nei',r=geneDistances(table,model);return {summary:`${model} gene-frequency distance · one locus with all allele frequencies provided. No multi-locus pooling.`,files:{'distances.txt':P.formatMatrix(r.names,r.matrix)}};}
-    if(program==='contrast') {const {tree,data}=parseBundle(input),r=independentContrasts(tree,parseTable(data));return {summary:`${r.contrasts.length} standardized Brownian independent contrasts. Signs depend on child order; covariance uses n−1 contrasts, no centering.`,files:{'contrasts.json':JSON.stringify(r,null,2)+'\n'}};}
+    if(program==='contrast') {const {tree,data}=parseBundle(input),r=independentContrasts(tree,parseTable(data));return {summary:`${r.contrasts.length} standardized Brownian independent contrasts. Signs depend on child order; covariance uses n−1 contrasts, no centering.`,files:{'contrasts.json':jsonReport(r)}};}
     if(program==='factor') {const r=factorTraits(parseTraits(input));return {summary:`${r.columns.length} ordered additive binary factors. Threshold coding, not arbitrary unordered-state factorization.`,files:{'factors.fasta':P.fasta(r.records),'columns.json':JSON.stringify(r.columns.map(c=>({site:c.site+1,threshold:c.threshold})),null,2)+'\n'}};}
     if(program==='clique') {const r=compatibilityClique(parseTraits(input,true));return {summary:`Maximum pairwise-compatible binary-character subset: ${r.characters.length} characters. Four-gamete criterion; missing pairs omitted. One maximum subset returned.`,files:{'clique.json':JSON.stringify(r,null,2)+'\n'}};}
     if(['drawgram','drawtree'].includes(program)) {const trees=P.parseNewick(input);if(trees.length!==1)fail('Plot one tree at a time.');return {tree:trees[0],summary:`${program==='drawtree'?'Radial':'Rectangular'} topology diagram. Edge depths, not branch-length scale; radial layout is not equal-angle unrooted inference.`,files:{'tree.svg':plotTree(trees[0],program==='drawtree')}};}
@@ -457,9 +527,10 @@
       const {tree,data}=parseBundle(input),alphabet=program==='dnamove'?'dna':'traits',model=program==='dolmove'?'dollo':'unordered';
       const records=alphabet==='dna'?P.parseAlignment(data):parseTraits(data,true),score=parsimonyScore(tree,records,{alphabet,model});
       if(records.length>30||records[0].sequence.length>2000)fail('Topology exploration supports at most 30 taxa and 2000 sites.');
-      const candidates=nniNeighbors(tree).map(t=>({tree:t,...parsimonyScore(t,records,{alphabet,model})})).sort((a,b)=>a.score-b.score);
+      const candidates=nniNeighbors(tree,{rooted:model==='dollo'}).map(t=>({tree:t,...parsimonyScore(t,records,{alphabet,model})})).sort((a,b)=>a.score-b.score);
       const chosen=options.action==='best-nni'&&candidates[0]?.score<score.score?candidates[0].tree:tree;
-      return resultTree(chosen,`${model} topology explorer · input score ${score.score} · best adjacent NNI ${candidates[0]?.score??score.score}. Score or take one strictly improving move; not a legacy terminal emulator.`,{input:score,neighbors:candidates.map(c=>({score:c.score,newick:P.newick(c.tree)}))});
+      const outputScore=parsimonyScore(chosen,records,{alphabet,model});
+      return resultTree(chosen,`${model} topology explorer · input score ${score.score} · output score ${outputScore.score} · best adjacent NNI ${candidates[0]?.score??score.score}. Minimize parsimony changes; moved topologies have no inferred lengths/support. Not a legacy terminal emulator.`,{input:score,output:outputScore,action:options.action||'score',objective:{metric:'parsimonyChanges',direction:'minimize',value:outputScore.score},neighbors:candidates.map(c=>({score:c.score,newick:P.newick(c.tree)}))});
     }
     fail('This PHYLIP program has not been implemented in JavaScript.');
   }
