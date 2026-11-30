@@ -1,0 +1,23 @@
+
+Continuous character Maximum Likelihood method version 3.697
+
+User-defined tree
+
+  +-----------------------------b         
+  !  
+  1-----------------------------------------------------------c         
+  !  
+  +-----------------------------a         
+
+
+remember: this is an unrooted tree!
+
+Ln Likelihood =    -3.60472
+
+Between     And             Length      Approx. Confidence Limits
+-------     ---             ------      ------- ---------- ------
+  1       b              1.00000000
+  1       c              2.00000000
+  1       a              1.00000000
+
+

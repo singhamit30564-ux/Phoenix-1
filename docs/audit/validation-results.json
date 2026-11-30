@@ -1,0 +1,1812 @@
+{
+  "schema": 1,
+  "results": [
+    {
+      "id": "R-FITCH-81",
+      "definition": "Minimum unordered binary changes on a fixed tree.",
+      "input": {
+        "tree": "((a,b),(c,d));",
+        "tipPatterns": [
+          [
+            "0",
+            "0",
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "0",
+            "0",
+            "1"
+          ],
+          [
+            "0",
+            "0",
+            "0",
+            "?"
+          ],
+          [
+            "0",
+            "0",
+            "1",
+            "0"
+          ],
+          [
+            "0",
+            "0",
+            "1",
+            "1"
+          ],
+          [
+            "0",
+            "0",
+            "1",
+            "?"
+          ],
+          [
+            "0",
+            "0",
+            "?",
+            "0"
+          ],
+          [
+            "0",
+            "0",
+            "?",
+            "1"
+          ],
+          [
+            "0",
+            "0",
+            "?",
+            "?"
+          ],
+          [
+            "0",
+            "1",
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "1",
+            "0",
+            "1"
+          ],
+          [
+            "0",
+            "1",
+            "0",
+            "?"
+          ],
+          [
+            "0",
+            "1",
+            "1",
+            "0"
+          ],
+          [
+            "0",
+            "1",
+            "1",
+            "1"
+          ],
+          [
+            "0",
+            "1",
+            "1",
+            "?"
+          ],
+          [
+            "0",
+            "1",
+            "?",
+            "0"
+          ],
+          [
+            "0",
+            "1",
+            "?",
+            "1"
+          ],
+          [
+            "0",
+            "1",
+            "?",
+            "?"
+          ],
+          [
+            "0",
+            "?",
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "?",
+            "0",
+            "1"
+          ],
+          [
+            "0",
+            "?",
+            "0",
+            "?"
+          ],
+          [
+            "0",
+            "?",
+            "1",
+            "0"
+          ],
+          [
+            "0",
+            "?",
+            "1",
+            "1"
+          ],
+          [
+            "0",
+            "?",
+            "1",
+            "?"
+          ],
+          [
+            "0",
+            "?",
+            "?",
+            "0"
+          ],
+          [
+            "0",
+            "?",
+            "?",
+            "1"
+          ],
+          [
+            "0",
+            "?",
+            "?",
+            "?"
+          ],
+          [
+            "1",
+            "0",
+            "0",
+            "0"
+          ],
+          [
+            "1",
+            "0",
+            "0",
+            "1"
+          ],
+          [
+            "1",
+            "0",
+            "0",
+            "?"
+          ],
+          [
+            "1",
+            "0",
+            "1",
+            "0"
+          ],
+          [
+            "1",
+            "0",
+            "1",
+            "1"
+          ],
+          [
+            "1",
+            "0",
+            "1",
+            "?"
+          ],
+          [
+            "1",
+            "0",
+            "?",
+            "0"
+          ],
+          [
+            "1",
+            "0",
+            "?",
+            "1"
+          ],
+          [
+            "1",
+            "0",
+            "?",
+            "?"
+          ],
+          [
+            "1",
+            "1",
+            "0",
+            "0"
+          ],
+          [
+            "1",
+            "1",
+            "0",
+            "1"
+          ],
+          [
+            "1",
+            "1",
+            "0",
+            "?"
+          ],
+          [
+            "1",
+            "1",
+            "1",
+            "0"
+          ],
+          [
+            "1",
+            "1",
+            "1",
+            "1"
+          ],
+          [
+            "1",
+            "1",
+            "1",
+            "?"
+          ],
+          [
+            "1",
+            "1",
+            "?",
+            "0"
+          ],
+          [
+            "1",
+            "1",
+            "?",
+            "1"
+          ],
+          [
+            "1",
+            "1",
+            "?",
+            "?"
+          ],
+          [
+            "1",
+            "?",
+            "0",
+            "0"
+          ],
+          [
+            "1",
+            "?",
+            "0",
+            "1"
+          ],
+          [
+            "1",
+            "?",
+            "0",
+            "?"
+          ],
+          [
+            "1",
+            "?",
+            "1",
+            "0"
+          ],
+          [
+            "1",
+            "?",
+            "1",
+            "1"
+          ],
+          [
+            "1",
+            "?",
+            "1",
+            "?"
+          ],
+          [
+            "1",
+            "?",
+            "?",
+            "0"
+          ],
+          [
+            "1",
+            "?",
+            "?",
+            "1"
+          ],
+          [
+            "1",
+            "?",
+            "?",
+            "?"
+          ],
+          [
+            "?",
+            "0",
+            "0",
+            "0"
+          ],
+          [
+            "?",
+            "0",
+            "0",
+            "1"
+          ],
+          [
+            "?",
+            "0",
+            "0",
+            "?"
+          ],
+          [
+            "?",
+            "0",
+            "1",
+            "0"
+          ],
+          [
+            "?",
+            "0",
+            "1",
+            "1"
+          ],
+          [
+            "?",
+            "0",
+            "1",
+            "?"
+          ],
+          [
+            "?",
+            "0",
+            "?",
+            "0"
+          ],
+          [
+            "?",
+            "0",
+            "?",
+            "1"
+          ],
+          [
+            "?",
+            "0",
+            "?",
+            "?"
+          ],
+          [
+            "?",
+            "1",
+            "0",
+            "0"
+          ],
+          [
+            "?",
+            "1",
+            "0",
+            "1"
+          ],
+          [
+            "?",
+            "1",
+            "0",
+            "?"
+          ],
+          [
+            "?",
+            "1",
+            "1",
+            "0"
+          ],
+          [
+            "?",
+            "1",
+            "1",
+            "1"
+          ],
+          [
+            "?",
+            "1",
+            "1",
+            "?"
+          ],
+          [
+            "?",
+            "1",
+            "?",
+            "0"
+          ],
+          [
+            "?",
+            "1",
+            "?",
+            "1"
+          ],
+          [
+            "?",
+            "1",
+            "?",
+            "?"
+          ],
+          [
+            "?",
+            "?",
+            "0",
+            "0"
+          ],
+          [
+            "?",
+            "?",
+            "0",
+            "1"
+          ],
+          [
+            "?",
+            "?",
+            "0",
+            "?"
+          ],
+          [
+            "?",
+            "?",
+            "1",
+            "0"
+          ],
+          [
+            "?",
+            "?",
+            "1",
+            "1"
+          ],
+          [
+            "?",
+            "?",
+            "1",
+            "?"
+          ],
+          [
+            "?",
+            "?",
+            "?",
+            "0"
+          ],
+          [
+            "?",
+            "?",
+            "?",
+            "1"
+          ],
+          [
+            "?",
+            "?",
+            "?",
+            "?"
+          ]
+        ]
+      },
+      "derivation": "Enumerate all 8 internal binary assignments and every missing-tip completion; count edge events directly. For Dollo also count the virtual-ancestor gain and reject >1 gain.",
+      "expected": [
+        0,
+        1,
+        0,
+        1,
+        1,
+        1,
+        0,
+        1,
+        0,
+        1,
+        2,
+        1,
+        2,
+        1,
+        1,
+        1,
+        1,
+        1,
+        0,
+        1,
+        0,
+        1,
+        1,
+        1,
+        0,
+        1,
+        0,
+        1,
+        2,
+        1,
+        2,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        0,
+        0,
+        1,
+        0,
+        0,
+        1,
+        1,
+        1,
+        1,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        1,
+        1,
+        1,
+        0,
+        1,
+        0,
+        1,
+        1,
+        1,
+        1,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "actual": [
+        0,
+        1,
+        0,
+        1,
+        1,
+        1,
+        0,
+        1,
+        0,
+        1,
+        2,
+        1,
+        2,
+        1,
+        1,
+        1,
+        1,
+        1,
+        0,
+        1,
+        0,
+        1,
+        1,
+        1,
+        0,
+        1,
+        0,
+        1,
+        2,
+        1,
+        2,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        0,
+        0,
+        1,
+        0,
+        0,
+        1,
+        1,
+        1,
+        1,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        1,
+        1,
+        1,
+        0,
+        1,
+        0,
+        1,
+        1,
+        1,
+        1,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "tolerance": {
+        "type": "absolute plus relative: tol × max(1, |expected|)",
+        "value": 0
+      },
+      "verdict": "pass",
+      "establishes": "All 81 binary/missing patterns on this rooted quartet match a non-DP oracle.",
+      "doesNotEstablish": "Not all tree sizes; Dollo event count differs from PHYLIP loss-only reporting."
+    },
+    {
+      "id": "R-DOLLO-81",
+      "definition": "One 0→1 gain maximum, ancestor 0; gain and losses each cost one.",
+      "input": {
+        "tree": "((a,b),(c,d));",
+        "tipPatterns": [
+          [
+            "0",
+            "0",
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "0",
+            "0",
+            "1"
+          ],
+          [
+            "0",
+            "0",
+            "0",
+            "?"
+          ],
+          [
+            "0",
+            "0",
+            "1",
+            "0"
+          ],
+          [
+            "0",
+            "0",
+            "1",
+            "1"
+          ],
+          [
+            "0",
+            "0",
+            "1",
+            "?"
+          ],
+          [
+            "0",
+            "0",
+            "?",
+            "0"
+          ],
+          [
+            "0",
+            "0",
+            "?",
+            "1"
+          ],
+          [
+            "0",
+            "0",
+            "?",
+            "?"
+          ],
+          [
+            "0",
+            "1",
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "1",
+            "0",
+            "1"
+          ],
+          [
+            "0",
+            "1",
+            "0",
+            "?"
+          ],
+          [
+            "0",
+            "1",
+            "1",
+            "0"
+          ],
+          [
+            "0",
+            "1",
+            "1",
+            "1"
+          ],
+          [
+            "0",
+            "1",
+            "1",
+            "?"
+          ],
+          [
+            "0",
+            "1",
+            "?",
+            "0"
+          ],
+          [
+            "0",
+            "1",
+            "?",
+            "1"
+          ],
+          [
+            "0",
+            "1",
+            "?",
+            "?"
+          ],
+          [
+            "0",
+            "?",
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "?",
+            "0",
+            "1"
+          ],
+          [
+            "0",
+            "?",
+            "0",
+            "?"
+          ],
+          [
+            "0",
+            "?",
+            "1",
+            "0"
+          ],
+          [
+            "0",
+            "?",
+            "1",
+            "1"
+          ],
+          [
+            "0",
+            "?",
+            "1",
+            "?"
+          ],
+          [
+            "0",
+            "?",
+            "?",
+            "0"
+          ],
+          [
+            "0",
+            "?",
+            "?",
+            "1"
+          ],
+          [
+            "0",
+            "?",
+            "?",
+            "?"
+          ],
+          [
+            "1",
+            "0",
+            "0",
+            "0"
+          ],
+          [
+            "1",
+            "0",
+            "0",
+            "1"
+          ],
+          [
+            "1",
+            "0",
+            "0",
+            "?"
+          ],
+          [
+            "1",
+            "0",
+            "1",
+            "0"
+          ],
+          [
+            "1",
+            "0",
+            "1",
+            "1"
+          ],
+          [
+            "1",
+            "0",
+            "1",
+            "?"
+          ],
+          [
+            "1",
+            "0",
+            "?",
+            "0"
+          ],
+          [
+            "1",
+            "0",
+            "?",
+            "1"
+          ],
+          [
+            "1",
+            "0",
+            "?",
+            "?"
+          ],
+          [
+            "1",
+            "1",
+            "0",
+            "0"
+          ],
+          [
+            "1",
+            "1",
+            "0",
+            "1"
+          ],
+          [
+            "1",
+            "1",
+            "0",
+            "?"
+          ],
+          [
+            "1",
+            "1",
+            "1",
+            "0"
+          ],
+          [
+            "1",
+            "1",
+            "1",
+            "1"
+          ],
+          [
+            "1",
+            "1",
+            "1",
+            "?"
+          ],
+          [
+            "1",
+            "1",
+            "?",
+            "0"
+          ],
+          [
+            "1",
+            "1",
+            "?",
+            "1"
+          ],
+          [
+            "1",
+            "1",
+            "?",
+            "?"
+          ],
+          [
+            "1",
+            "?",
+            "0",
+            "0"
+          ],
+          [
+            "1",
+            "?",
+            "0",
+            "1"
+          ],
+          [
+            "1",
+            "?",
+            "0",
+            "?"
+          ],
+          [
+            "1",
+            "?",
+            "1",
+            "0"
+          ],
+          [
+            "1",
+            "?",
+            "1",
+            "1"
+          ],
+          [
+            "1",
+            "?",
+            "1",
+            "?"
+          ],
+          [
+            "1",
+            "?",
+            "?",
+            "0"
+          ],
+          [
+            "1",
+            "?",
+            "?",
+            "1"
+          ],
+          [
+            "1",
+            "?",
+            "?",
+            "?"
+          ],
+          [
+            "?",
+            "0",
+            "0",
+            "0"
+          ],
+          [
+            "?",
+            "0",
+            "0",
+            "1"
+          ],
+          [
+            "?",
+            "0",
+            "0",
+            "?"
+          ],
+          [
+            "?",
+            "0",
+            "1",
+            "0"
+          ],
+          [
+            "?",
+            "0",
+            "1",
+            "1"
+          ],
+          [
+            "?",
+            "0",
+            "1",
+            "?"
+          ],
+          [
+            "?",
+            "0",
+            "?",
+            "0"
+          ],
+          [
+            "?",
+            "0",
+            "?",
+            "1"
+          ],
+          [
+            "?",
+            "0",
+            "?",
+            "?"
+          ],
+          [
+            "?",
+            "1",
+            "0",
+            "0"
+          ],
+          [
+            "?",
+            "1",
+            "0",
+            "1"
+          ],
+          [
+            "?",
+            "1",
+            "0",
+            "?"
+          ],
+          [
+            "?",
+            "1",
+            "1",
+            "0"
+          ],
+          [
+            "?",
+            "1",
+            "1",
+            "1"
+          ],
+          [
+            "?",
+            "1",
+            "1",
+            "?"
+          ],
+          [
+            "?",
+            "1",
+            "?",
+            "0"
+          ],
+          [
+            "?",
+            "1",
+            "?",
+            "1"
+          ],
+          [
+            "?",
+            "1",
+            "?",
+            "?"
+          ],
+          [
+            "?",
+            "?",
+            "0",
+            "0"
+          ],
+          [
+            "?",
+            "?",
+            "0",
+            "1"
+          ],
+          [
+            "?",
+            "?",
+            "0",
+            "?"
+          ],
+          [
+            "?",
+            "?",
+            "1",
+            "0"
+          ],
+          [
+            "?",
+            "?",
+            "1",
+            "1"
+          ],
+          [
+            "?",
+            "?",
+            "1",
+            "?"
+          ],
+          [
+            "?",
+            "?",
+            "?",
+            "0"
+          ],
+          [
+            "?",
+            "?",
+            "?",
+            "1"
+          ],
+          [
+            "?",
+            "?",
+            "?",
+            "?"
+          ]
+        ]
+      },
+      "derivation": "Enumerate all 8 internal binary assignments and every missing-tip completion; count edge events directly. For Dollo also count the virtual-ancestor gain and reject >1 gain.",
+      "expected": [
+        0,
+        1,
+        0,
+        1,
+        1,
+        1,
+        0,
+        1,
+        0,
+        1,
+        3,
+        1,
+        3,
+        2,
+        2,
+        1,
+        2,
+        1,
+        0,
+        1,
+        0,
+        1,
+        1,
+        1,
+        0,
+        1,
+        0,
+        1,
+        3,
+        1,
+        3,
+        2,
+        2,
+        1,
+        2,
+        1,
+        1,
+        2,
+        1,
+        2,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        2,
+        1,
+        2,
+        1,
+        1,
+        1,
+        1,
+        1,
+        0,
+        1,
+        0,
+        1,
+        1,
+        1,
+        0,
+        1,
+        0,
+        1,
+        2,
+        1,
+        2,
+        1,
+        1,
+        1,
+        1,
+        1,
+        0,
+        1,
+        0,
+        1,
+        1,
+        1,
+        0,
+        1,
+        0
+      ],
+      "actual": [
+        0,
+        1,
+        0,
+        1,
+        1,
+        1,
+        0,
+        1,
+        0,
+        1,
+        3,
+        1,
+        3,
+        2,
+        2,
+        1,
+        2,
+        1,
+        0,
+        1,
+        0,
+        1,
+        1,
+        1,
+        0,
+        1,
+        0,
+        1,
+        3,
+        1,
+        3,
+        2,
+        2,
+        1,
+        2,
+        1,
+        1,
+        2,
+        1,
+        2,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        2,
+        1,
+        2,
+        1,
+        1,
+        1,
+        1,
+        1,
+        0,
+        1,
+        0,
+        1,
+        1,
+        1,
+        0,
+        1,
+        0,
+        1,
+        2,
+        1,
+        2,
+        1,
+        1,
+        1,
+        1,
+        1,
+        0,
+        1,
+        0,
+        1,
+        1,
+        1,
+        0,
+        1,
+        0
+      ],
+      "tolerance": {
+        "type": "absolute plus relative: tol × max(1, |expected|)",
+        "value": 0
+      },
+      "verdict": "pass",
+      "establishes": "All 81 binary/missing patterns on this rooted quartet match a non-DP oracle.",
+      "doesNotEstablish": "Not all tree sizes; Dollo event count differs from PHYLIP loss-only reporting."
+    },
+    {
+      "id": "R-DNACOMP",
+      "definition": "Maximize columns at the unordered minimum (#observed states − 1).",
+      "input": {
+        "alignment": ">a\nAAA\n>b\nAAC\n>c\nCCA\n>d\nCCC"
+      },
+      "derivation": "Columns 1/2 support ab|cd, column 3 supports ac|bd. The three quartet trees give compatible counts 2,1,0 and parsimony totals 4,5,6. PHYLIP 3.697 independently reports 2.0 compatible sites.",
+      "expected": {
+        "compatible": 2,
+        "totalSites": 3,
+        "parsimonyChanges": 4,
+        "objective": {
+          "metric": "compatibleSites",
+          "direction": "maximize",
+          "value": 2
+        }
+      },
+      "actual": {
+        "compatible": 2,
+        "totalSites": 3,
+        "parsimonyChanges": 4,
+        "objective": {
+          "metric": "compatibleSites",
+          "direction": "maximize",
+          "value": 2
+        }
+      },
+      "tolerance": {
+        "type": "absolute plus relative: tol × max(1, |expected|)",
+        "value": 0
+      },
+      "verdict": "pass",
+      "establishes": "Objective is a maximized site count, not the diagnostic substitution total.",
+      "doesNotEstablish": "Not PHYLIP tree-search path, weights or tree-comparison tests."
+    },
+    {
+      "id": "R-DNAPARS-PHYLIP",
+      "definition": "Minimum equal-cost nucleotide changes.",
+      "input": {
+        "alignment": ">a\nA\n>b\nA\n>c\nC\n>d\nC"
+      },
+      "derivation": "One change on the ab|cd internal edge; zero is impossible because both A and C occur. Original PHYLIP 3.697 DNAPARS reports 1.000.",
+      "expected": 1,
+      "actual": 1,
+      "tolerance": {
+        "type": "absolute plus relative: tol × max(1, |expected|)",
+        "value": 0
+      },
+      "verdict": "pass",
+      "establishes": "Small complete-data optimum agrees with a lower bound and original executable.",
+      "doesNotEstablish": "Not heuristic search equivalence on larger data."
+    },
+    {
+      "id": "R-PROTPARS-SERINE",
+      "definition": "Count nonsynonymous genetic-code steps, preserving disconnected serine families.",
+      "input": {
+        "tree": "(a,b,c);",
+        "alignment": ">a\nF\n>b\nS\n>c\nN"
+      },
+      "derivation": "F is TTT/TTC; N is AAT/AAC. Serine TC* and AG[TC] cannot be identified at zero cost. Enumerating codon paths gives a minimum of 3 total nonsynonymous changes; original PHYLIP 3.697 PROTPARS reports 3.000.",
+      "expected": 3,
+      "actual": 3,
+      "tolerance": {
+        "type": "absolute plus relative: tol × max(1, |expected|)",
+        "value": 0
+      },
+      "verdict": "pass",
+      "establishes": "Regression against the serine-state merging defect and an original-program result.",
+      "doesNotEstablish": "Not alternate codes, deletion-state costs or full PROTPARS compatibility."
+    },
+    {
+      "id": "R-DNA-LIKELIHOOD",
+      "definition": "Uniform equilibrium equal-rates CTMC site likelihood.",
+      "input": {
+        "tree": "(a:0.1,b:0.2,c:0.3);",
+        "alignment": ">a\nA\n>b\nC\n>c\nG"
+      },
+      "derivation": "Partition root states into the three observed states and 1 other states; add the four closed-form probability terms. No pruning algorithm in the oracle.",
+      "expected": -6.2124655230630434,
+      "actual": -6.2124655230630434,
+      "tolerance": {
+        "type": "absolute plus relative: tol × max(1, |expected|)",
+        "value": 1e-10
+      },
+      "verdict": "pass",
+      "establishes": "Fixed-tree likelihood, equilibrium weights and rate scaling.",
+      "doesNotEstablish": "Not parameter fitting, empirical protein models or global optimization."
+    },
+    {
+      "id": "R-PROTEIN-LIKELIHOOD",
+      "definition": "Uniform equilibrium equal-rates CTMC site likelihood.",
+      "input": {
+        "tree": "(a:0.1,b:0.2,c:0.3);",
+        "alignment": ">a\nF\n>b\nS\n>c\nN"
+      },
+      "derivation": "Partition root states into the three observed states and 17 other states; add the four closed-form probability terms. No pruning algorithm in the oracle.",
+      "expected": -11.427240569449332,
+      "actual": -11.427240569449335,
+      "tolerance": {
+        "type": "absolute plus relative: tol × max(1, |expected|)",
+        "value": 1e-10
+      },
+      "verdict": "pass",
+      "establishes": "Fixed-tree likelihood, equilibrium weights and rate scaling.",
+      "doesNotEstablish": "Not parameter fitting, empirical protein models or global optimization."
+    },
+    {
+      "id": "R-TINY-JC",
+      "definition": "Positive JC69 mismatch likelihood on a very short path.",
+      "input": {
+        "tree": "(a:1e-20,b:1e-20);",
+        "alignment": ">a\nA\n>b\nC"
+      },
+      "derivation": "Semigroup: total path t=2e−20; stationary joint probability = (1−exp(−4t/3))/16, evaluated without subtractive cancellation.",
+      "expected": -47.84346132910897,
+      "actual": -47.84346132910897,
+      "tolerance": {
+        "type": "absolute plus relative: tol × max(1, |expected|)",
+        "value": 1e-10
+      },
+      "verdict": "pass",
+      "establishes": "Tiny nonzero lengths must not become impossible patterns.",
+      "doesNotEstablish": "Not arbitrary precision below IEEE-754 subnormal range."
+    },
+    {
+      "id": "R-BROWNIAN-GAUSSIAN",
+      "definition": "Brownian likelihood with ancestral mean integrated under a flat measure.",
+      "input": {
+        "tree": "((a:1,b:1):1,c:1);",
+        "data": "3 1\na 0\nb 2\nc 4"
+      },
+      "derivation": "Use anchor differences y=(b−a,c−a)=(2,4). Their covariance is V=[[2,1],[1,3]], det V=5, and yᵀV⁻¹y=28/5. The bivariate Gaussian log density is −ln(2π)−ln(5)/2−14/5. This oracle never calls the contrast routine.",
+      "expected": -5.442596022626395,
+      "actual": -5.442596022626395,
+      "tolerance": {
+        "type": "absolute plus relative: tol × max(1, |expected|)",
+        "value": 1e-10
+      },
+      "verdict": "pass",
+      "establishes": "Normalization, quadratic term and independent multivariate-normal equivalence.",
+      "doesNotEstablish": "Not full CONTML gene-frequency mode or optimizer convergence."
+    },
+    {
+      "id": "R-CONTML-PHYLIP",
+      "definition": "Original CONTML fixed-tree objective, omitting the Gaussian constant.",
+      "input": {
+        "phylipTree": "(a:1,b:1,c:2);",
+        "phoenixTree": "((a:1,b:1):1,c:1);",
+        "data": "3 1\na 0\nb 2\nc 4",
+        "commands": "C U L Y"
+      },
+      "derivation": "Original PHYLIP 3.697 fixed supplied lengths gives −3.60472. Source contml.c sumlikely omits −(n−1)p ln(2π)/2; add ln(2π) to the normalized Phoenix result for n=3,p=1.",
+      "expected": -3.60472,
+      "actual": -3.6047189562170496,
+      "tolerance": {
+        "type": "absolute plus relative: tol × max(1, |expected|)",
+        "value": 0.000002
+      },
+      "verdict": "pass",
+      "establishes": "Same quadratic and determinant terms after an explicitly stated normalization conversion.",
+      "doesNotEstablish": "Not equality of raw reported likelihoods, gene-frequency modes or optimized lengths."
+    },
+    {
+      "id": "R-PIC",
+      "definition": "Standardized independent contrasts and uncentered contrast covariance.",
+      "input": {
+        "tree": "((a:1,b:1):1,c:1);",
+        "data": "3 1\na 0\nb 2\nc 4"
+      },
+      "derivation": "First contrast (0−2)/√2, mean 1, propagated length 1+1/2. Second contrast (1−4)/√2.5; root mean (1+1.5·4)/2.5=2.8. Mean contrast square (2+3.6)/2=2.8. PHYLIP CONTRAST reports covariance 2.8000.",
+      "expected": {
+        "contrasts": [
+          [
+            -1.4142135623730951
+          ],
+          [
+            -1.8973665961010275
+          ]
+        ],
+        "root": [
+          2.8
+        ],
+        "covariance": [
+          [
+            2.8
+          ]
+        ]
+      },
+      "actual": {
+        "contrasts": [
+          [
+            -1.414213562373095
+          ],
+          [
+            -1.8973665961010275
+          ]
+        ],
+        "root": [
+          2.8
+        ],
+        "covariance": [
+          [
+            2.8
+          ]
+        ]
+      },
+      "tolerance": {
+        "type": "absolute plus relative: tol × max(1, |expected|)",
+        "value": 1e-10
+      },
+      "verdict": "pass",
+      "establishes": "Variance propagation, normalization and covariance denominator.",
+      "doesNotEstablish": "Not significance tests or trait covariance model adequacy."
+    },
+    {
+      "id": "R-RESTRICTION-FULL-MOTIF",
+      "definition": "Unascertained two-base recognition-site likelihood under independent JC69 bases.",
+      "input": {
+        "tree": "(a:.1,b:.2,c:.3);",
+        "alignment": ">a\n1\n>b\n0\n>c\n1",
+        "recognitionLength": 2
+      },
+      "derivation": "Enumerate all 16 literal ancestral DNA dimers at equilibrium 1/16. For each tip calculate Pr(motif AA) as a product of two single-base probabilities, then complement for absence. Sum root contributions. No mismatch-count transition or Phoenix pruning oracle.",
+      "expected": -4.610361843961963,
+      "actual": -4.610361843961963,
+      "tolerance": {
+        "type": "absolute plus relative: tol × max(1, |expected|)",
+        "value": 1e-10
+      },
+      "verdict": "pass",
+      "establishes": "Lumped hidden-mismatch likelihood agrees with full DNA motif enumeration.",
+      "doesNotEstablish": "Not ascertainment correction or original RESTML output compatibility."
+    },
+    {
+      "id": "R-CLIQUE",
+      "definition": "Binary pairwise compatibility excludes the presence of all four gametes.",
+      "input": {
+        "alignment": ">a\n00\n>b\n01\n>c\n10\n>d\n11"
+      },
+      "derivation": "00,01,10,11 all occur, so the two characters conflict. Either one alone is compatible; maximum size is one.",
+      "expected": 1,
+      "actual": 1,
+      "tolerance": {
+        "type": "absolute plus relative: tol × max(1, |expected|)",
+        "value": 0
+      },
+      "verdict": "pass",
+      "establishes": "Four-gamete criterion and clique objective on a hand-verifiable graph.",
+      "doesNotEstablish": "Not jointly completed perfect phylogeny with missing states."
+    },
+    {
+      "id": "R-INVARIANTS",
+      "definition": "JC69 pair-correlation cross products, not Lake/Cavender statistics.",
+      "input": {
+        "alignment": ">a\nAAAAAA\n>b\nAAAACC\n>c\nCCCCAA\n>d\nCCCCCC"
+      },
+      "derivation": "Mismatch fractions AB=CD=1/3, AC=BD=2/3, AD=BC=1. Thus fAB=fCD=5/9, fAC=fBD=1/9, fAD=fBC=−1/3. Substitute into the three cross-product residuals.",
+      "expected": [
+        -0.09876543209876543,
+        0.19753086419753085,
+        0.2962962962962963
+      ],
+      "actual": [
+        -0.09876543209876537,
+        0.19753086419753096,
+        0.29629629629629634
+      ],
+      "tolerance": {
+        "type": "absolute plus relative: tol × max(1, |expected|)",
+        "value": 1e-10
+      },
+      "verdict": "pass",
+      "establishes": "Residual values, signs and split indexing on a nonzero example.",
+      "doesNotEstablish": "Not a significance test or evidence that this sample satisfies JC69."
+    },
+    {
+      "id": "R-FACTOR",
+      "definition": "Threshold recoding of ordered states.",
+      "input": {
+        "alignment": ">a\n02\n>b\n31"
+      },
+      "derivation": "Character 1 thresholds ≥1,≥2,≥3; character 2 thresholds ≥1,≥2. State 0→000, 3→111, 2→11, 1→10.",
+      "expected": [
+        "00011",
+        "11110"
+      ],
+      "actual": [
+        "00011",
+        "11110"
+      ],
+      "tolerance": {
+        "type": "absolute plus relative: tol × max(1, |expected|)",
+        "value": 0
+      },
+      "verdict": "pass",
+      "establishes": "Correct explicit factor states and ordering.",
+      "doesNotEstablish": "Not general PHYLIP character-state tree input."
+    },
+    {
+      "id": "R-REROOT",
+      "definition": "Outgroup rerooting preserves edge-path distances.",
+      "input": {
+        "tree": "((a:1,b:2):3,(c:4,d:5):6);",
+        "outgroup": "c"
+      },
+      "derivation": "Add known path lengths: ab=1+2=3, ac=1+3+6+4=14, ad=15, bc=15, bd=16, cd=4+5=9.",
+      "expected": [
+        [
+          0,
+          3,
+          14,
+          15
+        ],
+        [
+          3,
+          0,
+          15,
+          16
+        ],
+        [
+          14,
+          15,
+          0,
+          9
+        ],
+        [
+          15,
+          16,
+          9,
+          0
+        ]
+      ],
+      "actual": [
+        [
+          0,
+          3,
+          14,
+          15
+        ],
+        [
+          3,
+          0,
+          15,
+          16
+        ],
+        [
+          14,
+          15,
+          0,
+          9
+        ],
+        [
+          15,
+          16,
+          9,
+          0
+        ]
+      ],
+      "tolerance": {
+        "type": "absolute plus relative: tol × max(1, |expected|)",
+        "value": 0
+      },
+      "verdict": "pass",
+      "establishes": "Numerical path preservation, not merely identical leaf labels.",
+      "doesNotEstablish": "Not biological justification of the chosen root."
+    },
+    {
+      "id": "R-ENUMERATION",
+      "definition": "Counts of fully resolved labeled trees.",
+      "input": {
+        "taxa": [
+          2,
+          3,
+          4,
+          5,
+          6
+        ]
+      },
+      "derivation": "Unrooted count (2n−5)!!, rooted count (2n−3)!!; insertion-edge factors produce the displayed constants.",
+      "expected": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          3,
+          15
+        ],
+        [
+          15,
+          105
+        ],
+        [
+          105,
+          945
+        ]
+      ],
+      "actual": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          3,
+          15
+        ],
+        [
+          15,
+          105
+        ],
+        [
+          105,
+          945
+        ]
+      ],
+      "tolerance": {
+        "type": "absolute plus relative: tol × max(1, |expected|)",
+        "value": 0
+      },
+      "verdict": "pass",
+      "establishes": "Completeness by count on these sizes; separate tests inspect uniqueness and quartet splits.",
+      "doesNotEstablish": "Not exhaustive feasibility at arbitrary taxon counts."
+    },
+    {
+      "id": "R-OLS-KKT",
+      "definition": "Nonnegative unweighted pairwise least squares.",
+      "input": {
+        "names": [
+          "a",
+          "b",
+          "c"
+        ],
+        "matrix": [
+          [
+            0,
+            1,
+            1
+          ],
+          [
+            1,
+            0,
+            5
+          ],
+          [
+            1,
+            5,
+            0
+          ]
+        ]
+      },
+      "derivation": "With a-limb constrained to zero, symmetry gives b=c=x. Minimize 2(x−1)²+(2x−5)²; derivative 12x−24 gives x=2 and SSE=3. KKT derivative at a=0 is nonnegative.",
+      "expected": 3,
+      "actual": 2.9999999999999996,
+      "tolerance": {
+        "type": "absolute plus relative: tol × max(1, |expected|)",
+        "value": 1e-8
+      },
+      "verdict": "pass",
+      "establishes": "OLS objective and a nonnegative boundary optimum.",
+      "doesNotEstablish": "Not weighted Fitch–Margoliash or all-topology convergence."
+    }
+  ]
+}
